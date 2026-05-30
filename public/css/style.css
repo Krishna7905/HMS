@@ -1,0 +1,554 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to right, #f0f4f8, #e6f9f9);
+    color: #2c3e50;
+    scroll-behavior: smooth;
+    line-height: 1.6;
+}
+
+
+.container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.07);
+}
+
+
+header {
+    text-align: center;
+    padding: 25px;
+    background: linear-gradient(to right,black, #0d47a1, #d32f2f, black);
+    color: white;
+    border-radius: 14px;
+    margin-bottom: 40px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    font-size: 18px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+nav {
+    margin-top: 10px;
+}
+
+nav a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+nav a:hover {
+    text-decoration: underline;
+    color: #f1f1f1;
+}
+
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+   
+}
+
+input, select, textarea {
+    padding: 14px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 16px;
+    background: #f9f9f9;
+    transition: all 0.3s ease;
+}
+
+input:hover, select:hover, textarea:hover {
+    background-color: #eef6fb;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #1565c0;
+    box-shadow: 0 0 6px rgba(21, 101, 192, 0.3);
+    outline: none;
+}
+
+
+button, .btn {
+    background-color: #1565c0;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 22px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+}
+.back-button {
+    display: inline-block;
+    background: linear-gradient(to right, #007bff, #0056b3);
+    color: white;
+    padding: 10px 22px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.2);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.back-button:hover {
+    background: linear-gradient(to right, #0056b3, #004085);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0, 86, 179, 0.4);
+}
+
+
+button:hover, .btn:hover {
+    background-color: #1976d2;
+    transform: translateY(-2px);
+}
+
+.btn.edit {
+    background-color: #3498db; 
+    color: white;
+    border: none;
+    border-radius: 8px;
+   
+    padding: 10px 18px;
+    font-weight: bold;
+    transition: background 0.3s ease, transform 0.2s ease;
+    text-decoration: none;
+}
+
+.btn.edit:hover {
+    background-color: #2980b9;
+    transform: translateY(-2px);
+}
+
+
+.btn.delete {
+    background: #e53935;
+}
+
+.btn.delete:hover {
+    background: #c62828;
+}
+
+.clicked {
+    transform: scale(0.96);
+    transition: transform 0.15s ease;
+}
+
+
+.alert {
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    animation: fadeIn 0.5s ease-in-out;
+    font-weight: 500;
+}
+
+.alert.success {
+    background: #d0f0da;
+    color: #2e7d32;
+    border-left: 6px solid #2e7d32;
+}
+
+.alert.error {
+    background: #fcdede;
+    color: #e49826;
+    border-left: 6px solid #c62828;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 25px;
+    font-size: 15px;
+}
+
+th, td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid #ccc;
+}
+
+th {
+    background-color: #e3f2fd;
+    color: #0d47a1;
+    font-weight: bold;
+}
+
+tbody tr:hover {
+    background-color: #f5f5f5;
+}
+select.form-control {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    width: 100%;
+}
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: white;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 4px 8px rgba(0, 123, 255, 0.2);
+}
+
+.btn:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+    }
+
+    th, td {
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    nav a {
+        display: block;
+        margin: 8px 0;
+    }
+
+    header {
+        font-size: 22px;
+    }
+}
+.table-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+}
+
+.table-actions .btn-edit,
+.table-actions .btn-delete {
+    display: inline-block;
+    padding: 8px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+
+.table-actions .btn-edit {
+    background: linear-gradient(to right, #3498db, #2e86c1);
+}
+.table-actions .btn-edit:hover {
+    background: linear-gradient(to right, #2980b9, #21618c);
+    transform: translateY(-2px);
+}
+
+
+.table-actions .btn-delete {
+    background: linear-gradient(to right, #e74c3c, #c0392b);
+}
+.table-actions .btn-delete:hover {
+    background: linear-gradient(to right, #c0392b, #922b21);
+    transform: translateY(-2px);
+}
+
+
+.hospital-card {
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 25px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    animation: fadeInUp 0.4s ease;
+}
+
+.hospital-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #f1f1f1;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.hospital-header h2 {
+    font-size: 1.8rem;
+    color: #0066cc;
+}
+
+.btn-back {
+    padding: 8px 15px;
+    background: #0066cc;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: background 0.3s ease;
+}
+.btn-back:hover {
+    background: #004a99;
+}
+
+.hospital-details .detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #f3f3f3;
+}
+
+.detail-label {
+    font-weight: bold;
+    color: #333;
+}
+
+.detail-value {
+    color: #555;
+}
+
+@keyframes fadeInUp {
+    from {
+        transform: translateY(15px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+.doctor-link {
+    color: #011310; 
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.doctor-link:hover {
+    color: #012863; 
+    text-decoration: underline;
+}
+a.btn:hover {
+    background: linear-gradient(135deg, #0d6efd, #0a58ca);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.35);
+}
+#about h2 {
+    font-size: 2.2rem;
+}
+
+#about .card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+#about .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 6px 20px rgba(0,0,0,0.1);
+}
+
+.icon-circle {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.service-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+.service-card:hover .icon-circle {
+    transform: scale(1.1);
+    box-shadow: 0px 0px 15px rgba(0,0,0,0.2);
+}
+/* Card Style */
+.card-details {
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    margin: 30px auto;
+    max-width: 700px;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-header h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #0066cc;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.card-body p {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f0f0;
+    margin: 0;
+}
+
+.card-body strong {
+    color: #333;
+}
+
+.card-body span {
+    color: #555;
+}
+
+.back-btn {
+    background: #0066cc;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    background: #004c99;
+}
+.form-card {
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    max-width: 700px; /* keep it medium size */
+    margin: auto;
+}
+
+.form-card h3 {
+    margin-bottom: 20px;
+    color: #1a3d7c;
+    font-size: 20px;
+}
+
+.form-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.form-row label {
+    flex: 0 0 200px;   /* fixed label width */
+    font-weight: 500;
+    color: #333;
+}
+
+.form-row input {
+    flex: 1;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    width: 100%;
+}
+
+.btn-submit {
+    display: block;
+    width: 100%;
+    background: #0d6efd;
+    color: #fff;
+    border: none;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.btn-submit:hover {
+    background: #084298;
+}
+.form-row select {
+    flex: 1;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    width: 100%;
+    background: #fff;
+} .form-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    width: 150px; 
+    margin-right: 15px;
+}
+
+.form-group input,
+.form-group select {
+    flex: 1; 
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.form-group {
+      margin-bottom: 15px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+    }
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 8px;
+      box-sizing: border-box;
+    }
+    .role-options {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 10px;
+    }
+    .role-options label {
+      font-weight: normal;
+    }
